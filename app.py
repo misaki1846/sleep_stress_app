@@ -26,7 +26,7 @@ def train_model():
 model, features, df = train_model()
 
 st.title("😴 睡眠・生活習慣からストレス度を予測")
-st.write("年齢・睡眠時間・運動・歩数・心拍数（客観データ）を入力すると、機械学習モデル（ランダムフォレスト）が**ストレスレベル（1〜10）**を予測し、**個別アドバイスと改善シミュレーション**を表示します。")
+st.write("年齢・睡眠時間・運動・歩数・心拍数（客観データ）を入力すると、機械学習モデル（ランダムフォレスト）がストレスレベル（1〜10）を予測し、個別アドバイスと改善シミュレーションを表示します。")
 st.warning("⚠️ **注意**：本アプリは公開データセットをもとにした学習・デモ用です。医学的な診断を行うものではありません。")
 
 st.divider()
@@ -81,14 +81,14 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
     # --- 個別アドバイス機能 ---
     st.subheader("4. あなたへの個別アドバイス")
     advices = []
-    if sleep_duration < 7.0:
-        advices.append(f"**睡眠時間（現在 {sleep_duration}時間）**：少し短めです。まずは+30分〜1時間、早めに布団に入ることを目指しましょう。")
+  if sleep_duration < 7.0:
+        advices.append(f"【睡眠時間】現在 {sleep_duration}時間：少し短めです。まずは+30分〜1時間、早めに布団に入ることを目指しましょう。")
     if heart_rate >= 75:
-        advices.append(f"**心拍数（現在 {heart_rate} bpm）**：やや高めです。深呼吸やストレッチなど、リラックスする時間意識して休息をとるのがおすすめです。")
+        advices.append(f"【心拍数】現在 {heart_rate} bpm：やや高めです。深呼吸やストレッチなど、リラックスする時間を意識して休息をとるのがおすすめです。")
     if activity_level < 40:
-        advices.append(f"**運動時間（現在 {activity_level}分）**：運動量が少なめです。ストレッチや軽いウォーキングを1日15〜20分から取り入れてみましょう。")
+        advices.append(f"【運動時間】現在 {activity_level}分：運動量が少なめです。ストレッチや軽いウォーキングを1日15〜20分から取り入れてみましょう。")
     if daily_steps < 7000:
-        advices.append(f"**1日の歩数（現在 {daily_steps:,}歩）**：少し運動不足の傾向です。ひと駅分歩く、階段を使うなど日常の歩数を増やすと気分転換にもなります。")
+        advices.append(f"【1日の歩数】現在 {daily_steps:,}歩：少し運動不足の傾向です。ひと駅分歩く、階段を使うなど日常の歩数を増やすと気分転換にもなります。")
 
     if advices:
         for advice in advices:
@@ -127,7 +127,7 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
 
     best_row = min(sim_results[1:], key=lambda x: x["予測ストレス"])
     if best_row["予測ストレス"] < pred:
-        st.success(f"💡 **モデル上の最も効果的なアクション**：**「{best_row['シナリオ']}」** で、ストレスレベルが **{best_row['現在との差']}** 変化する予測です！")
+        st.success(f"💡 モデル上の最も効果的なアクション：「{best_row['シナリオ']}」で、ストレスレベルが {best_row['現在との差']} 変化する予測です！")
 
     # --- 特徴量の重要度グラフ ---
     st.subheader("6. 予測に影響を与えている項目（特徴量の重要度）")
