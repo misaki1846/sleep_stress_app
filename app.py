@@ -64,8 +64,21 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
     else:
         st.error("高ストレス傾向です。しっかり休息をとることを意識してみてください。")
 
+    # --- ② データ全体平均との比較（追加部分） ---
+    st.subheader("3. データセット平均との比較")
+    avg_sleep = df['Sleep Duration'].mean()
+    avg_quality = df['Quality of Sleep'].mean()
+    avg_steps = df['Daily Steps'].mean()
+    avg_stress = df['Stress Level'].mean()
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("ストレス度", f"{pred:.1f}", f"{pred - avg_stress:+.1f} (平均比)", delta_color="inverse")
+    c2.metric("睡眠時間", f"{sleep_duration:.1f}h", f"{sleep_duration - avg_sleep:+.1f}h (平均比)")
+    c3.metric("睡眠の質", f"{sleep_quality}", f"{sleep_quality - avg_quality:+.1f} (平均比)")
+    c4.metric("1日の歩数", f"{daily_steps:,}", f"{daily_steps - avg_steps:+,.0f} (平均比)")
+
     # --- 個別アドバイス機能 ---
-    st.subheader("3. あなたへの個別アドバイス")
+    st.subheader("4. あなたへの個別アドバイス")
     advices = []
     if sleep_duration < 7.0:
         advices.append(f"**睡眠時間（現在 {sleep_duration}時間）**：少し短めです。まずは+30分〜1時間、早めに布団に入ることを目指しましょう。")
@@ -83,7 +96,7 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
         st.write("✨ 睡眠・運動ともにバランスが取れています！引き続き無理のない範囲で続けてください。")
 
     # --- 機械学習による改善シミュレーション (What-if 分析) ---
-    st.subheader("4. もし生活習慣を変えたら？（改善シミュレーション）")
+    st.subheader("5. もし生活習慣を変えたら？（改善シミュレーション）")
     st.caption("現在の入力から1つだけ条件を改善した場合の、モデルによる再予測結果です。")
 
     scenarios = {
@@ -107,10 +120,27 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
     sim_df = pd.DataFrame(sim_results)
     st.dataframe(sim_df, use_container_width=True, hide_index=True)
 
-    # 一番効果が高い改善案を自動表示
     best_row = min(sim_results[1:], key=lambda x: x["予測ストレス"])
     if best_row["予測ストレス"] < pred:
         st.success(f"💡 **モデル上の最も効果的なアクション**：**「{best_row['シナリオ']}」** で、ストレスレベルが **{best_row['現在との差']}** 変化する予測です！")
+
+    # --- ① 特徴量の重要度グラフ（追加部分） ---
+    st.subheader("6. 予測に影響を与えている項目（特徴量の重要度）")
+    st.caption("ランダムフォレストの学習結果から、どの項目がストレス予測に強く影響しているかを示しています。")
+
+    jp_names = {
+        'Age': '年齢',
+        'Sleep Duration': '睡眠時間',
+        'Quality of Sleep': '睡眠の質',
+        'Physical Activity Level': '運動時間',
+        'Daily Steps': '1日の歩数'
+    }
+    importance_df = pd.DataFrame({
+        '項目': [jp_names[f] for f in features],
+        '重要度': model.feature_importances_
+    }).set_index('項目').sort_values('重要度', ascending=False)
+
+    st.bar_chart(importance_df)
 
 st.divider()
 st.caption("データ出典: Kaggle - Sleep Health and Lifestyle Dataset")
