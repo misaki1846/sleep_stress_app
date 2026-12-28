@@ -27,7 +27,7 @@ model, features, df = train_model()
 
 st.title("😴 睡眠・生活習慣からストレス度を予測")
 st.write("年齢・睡眠時間・運動・歩数・心拍数（客観データ）を入力すると、機械学習モデル（ランダムフォレスト）がストレスレベル（1〜10）を予測し、個別アドバイスと改善シミュレーションを表示します。")
-st.warning("⚠️ **注意**：本アプリは公開データセットをもとにした学習・デモ用です。医学的な診断を行うものではありません。")
+st.warning("⚠️ 注意：本アプリは公開データセットをもとにした学習・デモ用です。医学的な診断を行うものではありません。")
 
 st.divider()
 st.subheader("1. あなたの生活習慣・身体データを入力してください")
@@ -81,7 +81,7 @@ if st.button("ストレス度を予測する！", type="primary", use_container_
     # --- 個別アドバイス機能 ---
     st.subheader("4. あなたへの個別アドバイス")
     advices = []
-  if sleep_duration < 7.0:
+    if sleep_duration < 7.0:
         advices.append(f"【睡眠時間】現在 {sleep_duration}時間：少し短めです。まずは+30分〜1時間、早めに布団に入ることを目指しましょう。")
     if heart_rate >= 75:
         advices.append(f"【心拍数】現在 {heart_rate} bpm：やや高めです。深呼吸やストレッチなど、リラックスする時間を意識して休息をとるのがおすすめです。")
